@@ -48,3 +48,6 @@ logs/
 *.versions_*
 # Course handout, not ours to redistribute
 Course Project Spec.pdf
+
+# G10: local backups of hand-edited docs
+docs/.versions/

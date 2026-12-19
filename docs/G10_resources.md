@@ -10,11 +10,11 @@ Uploaded with `tools/upload_hf.py`; each dataset also carries the `v3.0` tag LeR
 | toy_v1 | https://huggingface.co/datasets/ethan0912/G10_toy_v1 | `50b2d4a90c88` | 54 / 130,950 | `HCIS-ToyBlocksCollection-SingleArm-v0` (course default randomization), state machine |
 | toy_aligned_v1 | https://huggingface.co/datasets/ethan0912/G10_toy_aligned_v1 | `f4d1ac1f6ec5` | 60 / 145,500 | `HCIS-ToyBlocksCollection-SingleArm-EvalAligned-v0` (randomization copied from the graded eval), state machine |
 | toy_merged_v2 | https://huggingface.co/datasets/ethan0912/G10_toy_merged_v2 | `077d8ea226b8` | 114 / 276,450 | toy_v1 (episodes 0-53) + toy_aligned_v1 (54-113), merged with `tools/merge_toy_datasets.py`, checked with `tools/verify_merged_dataset.py` |
-
 | toy_wide_all | https://huggingface.co/datasets/ethan0912/G10_toy_wide_all | `31e1231b4405` | 43 / 104,275 | `HCIS-ToyBlocksCollection-SingleArm-Wide-v0` (each block uniform over x 3.22-3.53, y 0.69-0.97), our wide state machine (`toy_blocks_collection_wide.py`); pilot 6 + overnight run 37 |
 | toy_mw_v1 | https://huggingface.co/datasets/ethan0912/G10_toy_mw_v1 | `3525917b1e10` | 157 / 380,725 | toy_merged_v2 (0-113) + toy_wide_all (114-156) |
+| **toy_mw_v2** (training set of candidates A/B) | https://huggingface.co/datasets/ethan0912/G10_toy_mw_v2 | `8be590e7e709` | 299 / 725,075 | toy_merged_v2 (0-113) + toy_wide_all (114-156) + four wide runs collected after the 12/14 hotfix (157-298: 4 + 54 + 37 + 47 episodes) |
 
-Verified 2026-12-12 (first three) and 2026-12-15 (last two): all are public and
+Verified 2026-12-12 (first three), 2026-12-15 (toy_wide_all, toy_mw_v1) and 2026-12-16 (toy_mw_v2): all are public and
 `LeRobotDatasetMetadata("ethan0912/<name>")` loads them from the Hub with the episode/frame counts above
 and both cameras (wrist, front). Load a dataset with `LeRobotDataset("ethan0912/G10_toy_merged_v2")`.
 
@@ -27,7 +27,7 @@ results measured before that hotfix are void. Uploaded 2026-12-15 (`pretrained_m
 | Checkpoint | Link | Commit | Training data / steps | Official eval |
 |---|---|---|---|---|
 | **act_toy_merged_200k (current final model)** | https://huggingface.co/ethan0912/G10_act_toy_merged_200k | `f733a187bbdd` | toy_merged_v2, 200K, seed 1000 | 18/20 |
-| act_toy_merged_s2_200k | https://huggingface.co/ethan0912/G10_act_toy_merged_s2_200k | `8cbbf1da0d03` | toy_merged_v2, 200K, seed 2000 | running |
+| act_toy_merged_s2_200k | https://huggingface.co/ethan0912/G10_act_toy_merged_s2_200k | `8cbbf1da0d03` | toy_merged_v2, 200K, seed 2000 (continued from its 100K checkpoint) | 11/20 |
 | act_toy_merged | https://huggingface.co/ethan0912/G10_act_toy_merged | `4c516ab2fa44` | toy_merged_v2, 100K | 15/20 |
 | act_toy_mw_200k | https://huggingface.co/ethan0912/G10_act_toy_mw_200k | `1c01ddf90a6c` | toy_mw_v1, 200K (not selected) | 13/20 |
 | act_toy_mw_aug_200k | https://huggingface.co/ethan0912/G10_act_toy_mw_aug_200k | `d195cce932db` | toy_mw_v1 + brightness/contrast augmentation, 200K (not selected) | 16/20 |
