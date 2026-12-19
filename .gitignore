@@ -49,5 +49,8 @@ logs/
 # Course handout, not ours to redistribute
 Course Project Spec.pdf
 
+# Local group discussion notes
+/group_discussion_docs/
+
 # G10: local backups of hand-edited docs
 docs/.versions/
