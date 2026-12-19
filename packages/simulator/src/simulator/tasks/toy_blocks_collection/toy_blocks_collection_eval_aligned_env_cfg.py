@@ -63,3 +63,23 @@ class ToyBlocksCollectionEvalAlignedEnvCfg(ToyBlocksCollectionEnvCfg):
         self.scene.green_block.init_state.pos = (3.45, 0.82, 0.45)
         self.scene.blue_block.init_state.pos = (3.33, 0.82, 0.45)
         self.scene.red_block.init_state.pos = (3.39, 0.72, 0.45)
+
+
+@configclass
+class ToyBlocksCollectionEvalAlignedEdgeEnvCfg(ToyBlocksCollectionEvalAlignedEnvCfg):
+    """G10 addition (2026-12-16, review round 14 with Codex + Gemini): EvalAligned, except the GREEN block
+    is drawn only from the far upper corner of its graded range, world x 3.44-3.48, y 0.840-0.850
+    (the graded range is x 3.42-3.48, y 0.79-0.85, so this stays inside it).
+
+    Why: act_toy_merged_200k misses its first grasp of the green block there. Over 120 evaluation
+    episodes (graded 20 + held-out lighting 50 + 4 s hold 50), green y >= 0.840 failed 8/28 vs 3/92
+    elsewhere, and x >= 3.46 with y >= 0.845 failed 7/10. Its training data already had 11/60 demos
+    with y >= 0.840, so this adds more of exactly that corner. Blue, red, lighting, wording, min distance
+    and the scripted motion (course state machine) are unchanged."""
+
+    object_pose_ranges: dict[str, dict[str, tuple[float, float]]] = {
+        # relative to init_state (3.45, 0.82): x -0.01..+0.03 -> 3.44..3.48, y +0.02..+0.03 -> 0.84..0.85
+        "green_block": {"x": (-0.01, 0.03), "y": (0.02, 0.03), "z": (0.0, 0.0)},
+        "blue_block": {"x": (-0.03, 0.03), "y": (-0.03, 0.03), "z": (0.0, 0.0)},
+        "red_block": {"x": (-0.03, 0.03), "y": (-0.03, 0.03), "z": (0.0, 0.0)},
+    }

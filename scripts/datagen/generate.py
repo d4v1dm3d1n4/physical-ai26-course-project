@@ -77,6 +77,10 @@ TASK_REGISTRY = {
     "HCIS-ToyBlocksCollection-SingleArm-v0": (ToyBlocksCollectionStateMachine, "keyboard"),
     # G10: the wide task uses the customized collector (pre-grasp offset + random heights).
     "HCIS-ToyBlocksCollection-SingleArm-Wide-v0": (ToyBlocksCollectionWideStateMachine, "keyboard"),
+    # G10 (12/16 round 15): extended wide region, same customized collector as Wide-v0.
+    "HCIS-ToyBlocksCollection-SingleArm-WideExt-v0": (ToyBlocksCollectionWideStateMachine, "keyboard"),
+    # G10 (12/18 round 17b): extended region without the Layout C hole (private-leaderboard data).
+    "HCIS-ToyBlocksCollection-SingleArm-WideFull-v0": (ToyBlocksCollectionWideStateMachine, "keyboard"),
     "HCIS-CutleryArrangement-SingleArm-v0": (CutleryArrangementStateMachine, "keyboard"),
 }
 

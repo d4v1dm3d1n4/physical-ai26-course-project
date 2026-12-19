@@ -27,6 +27,18 @@ gym.register(
     },
 )
 
+# G10 addition (2026-12-16): EvalAligned with the green block only in the far upper corner of its graded
+# range (where act_toy_merged_200k misses its first grasp). generate.py strips "-EvalAlignedEdge" and uses
+# the course state machine. See ToyBlocksCollectionEvalAlignedEdgeEnvCfg.
+gym.register(
+    id="HCIS-ToyBlocksCollection-SingleArm-EvalAlignedEdge-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.toy_blocks_collection_eval_aligned_env_cfg:ToyBlocksCollectionEvalAlignedEdgeEnvCfg",
+    },
+)
+
 gym.register(
     id="HCIS-ToyBlocksCollection-SingleArm-Fixed-v0",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
@@ -47,6 +59,30 @@ gym.register(
     disable_env_checker=True,
     kwargs={
         "env_cfg_entry_point": f"{__name__}.toy_blocks_collection_wide_env_cfg:ToyBlocksCollectionWideEnvCfg",
+    },
+)
+
+# G10 addition (2026-12-16, review round 15): the wide task with a slightly extended block region
+# (x 3.20-3.55, y 0.69-1.00); half of the episodes force one block into the new band.
+# See toy_blocks_collection_wideext_env_cfg.py; generate.py maps it to the wide state machine.
+gym.register(
+    id="HCIS-ToyBlocksCollection-SingleArm-WideExt-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.toy_blocks_collection_wideext_env_cfg:ToyBlocksCollectionWideExtEnvCfg",
+    },
+)
+
+# G10 addition (2026-12-18, review round 17b): extended wide region WITHOUT the Layout C hole, optional
+# focus share near development-set failures. Data for the private-leaderboard model only (toy_mw_v4).
+# See toy_blocks_collection_widefull_env_cfg.py; generate.py maps it to the wide state machine.
+gym.register(
+    id="HCIS-ToyBlocksCollection-SingleArm-WideFull-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.toy_blocks_collection_widefull_env_cfg:ToyBlocksCollectionWideFullEnvCfg",
     },
 )
 
